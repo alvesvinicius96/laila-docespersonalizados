@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "5587988529020";
 
   // Elementos de navegação
+  const brandLink = document.querySelector(".brand-link");
   const menuToggleBtn = document.getElementById("menuToggleBtn");
   const mainNav = document.getElementById("mainNav");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -32,8 +33,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteDrawer = document.getElementById("quoteDrawer");
   const headerQuoteCount = document.getElementById("headerQuoteCount");
   const floatingQuoteCount = document.getElementById("floatingQuoteCount");
+  const quoteItemsContainer = document.getElementById("quoteItemsContainer");
   const quoteList = document.getElementById("quoteList");
   const quoteEmptyState = document.getElementById("quoteEmptyState");
+  const quoteCustomerCard = document.getElementById("quoteCustomerCard");
+  const toggleCustomerFieldsBtn = document.getElementById("toggleCustomerFieldsBtn");
+  const customerToggleHint = document.getElementById("customerToggleHint");
   const quoteTotalUnits = document.getElementById("quoteTotalUnits");
   const quoteTotalPrice = document.getElementById("quoteTotalPrice");
   const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
@@ -74,6 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   menuToggleBtn.addEventListener("click", () => toggleMobileMenu());
+
+  if (brandLink) {
+    brandLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      toggleMobileMenu(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   navLinks.forEach((link) => {
     link.addEventListener("click", () => toggleMobileMenu(false));
@@ -264,6 +277,24 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Controle de gaveta lateral do orçamento
+  function setCustomerFieldsExpanded(isExpanded) {
+    if (!quoteCustomerCard || !toggleCustomerFieldsBtn) return;
+
+    quoteCustomerCard.classList.toggle("is-expanded", isExpanded);
+    toggleCustomerFieldsBtn.setAttribute("aria-expanded", String(isExpanded));
+    if (customerToggleHint) {
+      customerToggleHint.textContent = isExpanded
+        ? "Preencha se desejar incluir no WhatsApp"
+        : "Toque ou role para preencher";
+    }
+  }
+
+  function hasCustomerInput() {
+    return Boolean(
+      customerNameInput.value.trim() || eventNotesInput.value.trim()
+    );
+  }
+
   function setDrawerOpen(isOpen) {
     quoteDrawer.classList.toggle("is-open", isOpen);
     drawerBackdrop.classList.toggle("is-open", isOpen);
@@ -271,6 +302,38 @@ document.addEventListener("DOMContentLoaded", () => {
     quoteDrawer.setAttribute("aria-hidden", String(!isOpen));
     drawerBackdrop.setAttribute("aria-hidden", String(!isOpen));
     openQuoteBtn.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen) {
+      if (quoteItemsContainer) {
+        quoteItemsContainer.scrollTop = 0;
+      }
+      setCustomerFieldsExpanded(hasCustomerInput());
+    }
+  }
+
+  if (toggleCustomerFieldsBtn) {
+    toggleCustomerFieldsBtn.addEventListener("click", () => {
+      const nextState = !quoteCustomerCard.classList.contains("is-expanded");
+      setCustomerFieldsExpanded(nextState);
+      if (nextState) {
+        customerNameInput.focus();
+      }
+    });
+  }
+
+  if (quoteItemsContainer) {
+    quoteItemsContainer.addEventListener("scroll", () => {
+      if (quoteItemsContainer.scrollTop > 16) {
+        setCustomerFieldsExpanded(true);
+      } else if (
+        quoteItemsContainer.scrollTop === 0 &&
+        !hasCustomerInput() &&
+        document.activeElement !== customerNameInput &&
+        document.activeElement !== eventNotesInput
+      ) {
+        setCustomerFieldsExpanded(false);
+      }
+    });
   }
 
   openQuoteBtn.addEventListener("click", () => setDrawerOpen(true));

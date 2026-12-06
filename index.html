@@ -24,12 +24,34 @@
   <link rel="preload" href="js/script.js" as="script" />
   <script src="js/script.js" defer></script>
 </head>
-<body class="page-body">
+<body class="page-body" id="topo">
   <!-- Barra de Navegação -->
-  <header class="site-header" id="topo">
+  <header class="site-header">
     <div class="container header-container">
-      <a href="#topo" class="brand-link" aria-label="Início Laila Falcão Doces Personalizados">
-        <span class="brand-monogram" aria-hidden="true">LF</span>
+      <a href="#topo" class="brand-link" aria-label="Voltar ao início - Laila Falcão Doces Personalizados">
+        <span class="brand-monogram" aria-hidden="true">
+          <svg class="brand-sweet-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Brigadeiro -->
+            <circle cx="32" cy="25" r="17" fill="#5A3222" />
+            <path d="M18 22C20 14 27 10 35 11C28 13 22 18 20 26Z" fill="#6F412D" opacity="0.65" />
+            <!-- Granulados -->
+            <rect x="23" y="13" width="6" height="2.4" rx="1.2" transform="rotate(-22 23 13)" fill="#965A3E" />
+            <rect x="33" y="11" width="6.2" height="2.4" rx="1.2" transform="rotate(18 33 11)" fill="#854E35" />
+            <rect x="19" y="21" width="6" height="2.4" rx="1.2" transform="rotate(32 19 21)" fill="#9A5E42" />
+            <rect x="28" y="19" width="6.2" height="2.4" rx="1.2" transform="rotate(-12 28 19)" fill="#7A452E" />
+            <rect x="39" y="18" width="6" height="2.4" rx="1.2" transform="rotate(42 39 18)" fill="#965A3E" />
+            <rect x="23" y="27" width="6" height="2.4" rx="1.2" transform="rotate(-30 23 27)" fill="#854E35" />
+            <rect x="33" y="26" width="6.2" height="2.4" rx="1.2" transform="rotate(14 33 26)" fill="#9A5E42" />
+            <rect x="42" y="25" width="5.5" height="2.4" rx="1.2" transform="rotate(-24 42 25)" fill="#7A452E" />
+            <!-- Forminha rosa plissada -->
+            <path d="M12 31L17.5 52C18 54 20 55 22 55H42C44 55 46 54 46.5 52L52 31L47 34.5L42 31L37 34.5L32 31L27 34.5L22 31L17 34.5L12 31Z" fill="#EC7E9D" />
+            <path d="M17 34.5L20.5 54.5H24.5L22 31L17 34.5Z" fill="#F69CB6" />
+            <path d="M27 34.5L28.5 55H32.5L32 31L27 34.5Z" fill="#F69CB6" />
+            <path d="M37 34.5L36.5 55H40.5L42 31L37 34.5Z" fill="#F69CB6" />
+            <path d="M47 34.5L43.5 54.8L46.5 52L52 31L47 34.5Z" fill="#DF6789" />
+            <path d="M12 31L17 34.5L22 31L27 34.5L32 31L37 34.5L42 31L47 34.5L52 31" stroke="#D25578" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-name">Laila Falcão</span>
           <span class="brand-tagline">Doces Personalizados</span>
@@ -723,7 +745,10 @@
         <p class="drawer-subtitle">Monte sua seleção e envie pelo WhatsApp</p>
       </div>
       <button type="button" class="drawer-close" id="closeQuoteBtn" aria-label="Fechar orçamento">
-        &times;
+        <svg class="drawer-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
       </button>
     </div>
 
@@ -735,27 +760,45 @@
         </p>
       </div>
       <ul class="quote-list" id="quoteList"></ul>
+
+      <div class="quote-customer-card" id="quoteCustomerCard">
+        <button
+          type="button"
+          class="customer-card-toggle"
+          id="toggleCustomerFieldsBtn"
+          aria-expanded="false"
+          aria-controls="customerFieldsBody"
+        >
+          <span class="customer-toggle-text">
+            <span class="customer-toggle-title">Nome e data do evento (opcional)</span>
+            <span class="customer-toggle-hint" id="customerToggleHint">Toque ou role para preencher</span>
+          </span>
+          <svg class="customer-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <div class="quote-customer-fields" id="customerFieldsBody">
+          <label class="field-label" for="customerName">Seu nome (opcional)</label>
+          <input
+            type="text"
+            id="customerName"
+            class="field-input"
+            placeholder="Ex: Maria Clara"
+          />
+
+          <label class="field-label" for="eventNotes">Data do evento ou observações (opcional)</label>
+          <textarea
+            id="eventNotes"
+            class="field-textarea"
+            rows="3"
+            placeholder="Ex: Aniversário dia 20/12, tema jardim encantado..."
+          ></textarea>
+        </div>
+      </div>
     </div>
 
     <div class="drawer-footer">
-      <div class="quote-customer-fields">
-        <label class="field-label" for="customerName">Seu nome (opcional)</label>
-        <input
-          type="text"
-          id="customerName"
-          class="field-input"
-          placeholder="Ex: Maria Clara"
-        />
-
-        <label class="field-label" for="eventNotes">Data do evento ou observações (opcional)</label>
-        <textarea
-          id="eventNotes"
-          class="field-textarea"
-          rows="2"
-          placeholder="Ex: Aniversário dia 20/12, tema jardim encantado..."
-        ></textarea>
-      </div>
-
       <div class="quote-summary">
         <div class="summary-row">
           <span class="summary-label">Total de unidades</span>
