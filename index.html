@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Catálogo oficial da Confeitaria Laila Falcão Doces Personalizados. Doces tradicionais, doces finos e doces personalizados feitos com muito amor."
+  />
+  <title>Laila Falcão | Doces Personalizados — Catálogo</title>
+
+  <!-- Fontes do Google para combinar com a identidade do cardápio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de estilo externa -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Pré-carregamento e script externo -->
+  <link rel="preload" href="js/script.js" as="script" />
+  <script src="js/script.js" defer></script>
+</head>
+<body class="page-body">
+  <!-- Barra de Navegação -->
+  <header class="site-header" id="topo">
+    <div class="container header-container">
+      <a href="#topo" class="brand-link" aria-label="Início Laila Falcão Doces Personalizados">
+        <span class="brand-monogram" aria-hidden="true">LF</span>
+        <span class="brand-text">
+          <span class="brand-name">Laila Falcão</span>
+          <span class="brand-tagline">Doces Personalizados</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#tradicionais" class="nav-link">Tradicionais</a>
+          </li>
+          <li class="nav-item">
+            <a href="#finos" class="nav-link">Doces Finos</a>
+          </li>
+          <li class="nav-item">
+            <a href="#personalizados" class="nav-link">Personalizados</a>
+          </li>
+          <li class="nav-item">
+            <a href="#encomendas" class="nav-link">Encomendas</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="quote-trigger"
+          id="openQuoteBtn"
+          aria-label="Abrir orçamento"
+          aria-controls="quoteDrawer"
+          aria-expanded="false"
+        >
+          <svg class="icon icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="quote-trigger-label">Orçamento</span>
+          <span class="quote-count-badge" id="headerQuoteCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggleBtn"
+          aria-label="Abrir menu"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Seção Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="logo-emblem" aria-label="Confeitaria Laila Falcão Doces Personalizados">
+            <div class="logo-emblem-inner">
+              <span class="emblem-top">CONFEITARIA</span>
+              <span class="emblem-script">Laila Falcão</span>
+              <span class="emblem-pill">DOCES PERSONALIZADOS</span>
+            </div>
+          </div>
+
+          <p class="hero-kicker">
+            <span class="heart-accent" aria-hidden="true">&#9829;</span>
+            Cardápio de Docinhos
+          </p>
+          <h1 class="hero-title">Doce é sempre uma boa ideia!</h1>
+          <p class="hero-description">
+            Doçuras artesanais preparadas com ingredientes selecionados e acabamento
+            delicado para transformar aniversários, casamentos, chás e momentos especiais
+            em lembranças inesquecíveis.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn btn-primary">Explorar Cardápio</a>
+            <a
+              href="https://wa.me/5587988529020?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20doces%20da%20Confeitaria%20Laila%20Falc%C3%A3o."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+
+          <ul class="hero-highlights">
+            <li class="highlight-item">
+              <span class="highlight-dot" aria-hidden="true">&#9829;</span>
+              Produção artesanal sob encomenda
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-dot" aria-hidden="true">&#9829;</span>
+              Personalização para o seu tema
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="img/hero-doces.jpg"
+              alt="Seleção de doces tradicionais, finos e personalizados da Confeitaria Laila Falcão"
+              class="hero-image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles de Filtro e Busca -->
+    <section class="controls-section" id="catalogo" aria-label="Filtros do catálogo">
+      <div class="container">
+        <div class="controls-wrapper">
+          <div class="filter-group" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" class="filter-btn is-active" data-filter="todos">
+              Todos os Doces
+            </button>
+            <button type="button" class="filter-btn" data-filter="tradicionais">
+              Tradicionais
+            </button>
+            <button type="button" class="filter-btn" data-filter="finos">
+              Doces Finos
+            </button>
+            <button type="button" class="filter-btn" data-filter="personalizados">
+              Personalizados
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar sabor ou doce (ex: Nutella, morango, pirulito)..."
+              aria-label="Buscar doce no catálogo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensagem de busca vazia -->
+    <section class="empty-state is-hidden" id="emptyState" aria-live="polite">
+      <div class="container">
+        <div class="empty-state-box">
+          <p class="empty-state-heart" aria-hidden="true">&#9829;</p>
+          <p class="empty-state-title" id="emptyStateTitle">
+            Puxa, ainda não temos esse docinho em nosso cardápio!
+          </p>
+          <p class="empty-state-text" id="emptyStateText">
+            Que tal experimentar outro sabor ou conversar com a gente no WhatsApp para ver se conseguimos preparar especialmente para o seu momento?
+          </p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-outline" id="resetFiltersBtn">
+              Mostrar todos os doces
+            </button>
+            <a
+              href="https://wa.me/5587988529020?text=Ol%C3%A1!%20Estava%20olhando%20o%20card%C3%A1pio%20e%20queria%20saber%20se%20voc%C3%AAs%20fazem%20um%20docinho%20especial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="emptyStateWhatsapp"
+            >
+              Consultar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria 1: Doces Tradicionais -->
+    <section class="catalog-section" id="tradicionais" data-category="tradicionais">
+      <div class="container">
+        <div class="category-banner">
+          <div class="category-banner-content">
+            <div class="category-pill">
+              <span class="category-heart" aria-hidden="true">&#9829;</span>
+              <h2 class="category-title">Doces Tradicionais</h2>
+            </div>
+            <p class="category-subtitle">Sabores que fazem parte da nossa história</p>
+            <p class="category-intro">
+              Clássicos irresistíveis preparados no ponto perfeito de maciez e sabor, ideais
+              para compor mesas de festas com carinho e tradição.
+            </p>
+          </div>
+          <div class="category-banner-media">
+            <img
+              src="img/doces-tradicionais.jpg"
+              alt="Doces tradicionais como brigadeiro, beijinho e ninho"
+              class="category-image"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card" data-category="tradicionais" data-id="brigadeiro" data-name="Brigadeiro" data-price="1.30">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Brigadeiro</h3>
+              <p class="product-note">Clássico de chocolate cremoso com granulado macio.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,30</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="beijinho" data-name="Beijinho" data-price="1.30">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Beijinho</h3>
+              <p class="product-note">Doce delicado de coco com toque suave de leite condensado.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,30</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="ninho" data-name="Ninho" data-price="1.30">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Ninho</h3>
+              <p class="product-note">Brigadeiro branco aveludado envolvido em leite Ninho.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,30</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="casadinho" data-name="Casadinho" data-price="1.30">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Casadinho</h3>
+              <p class="product-note">Encontro perfeito entre o brigadeiro preto e o branco.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,30</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="amendoim" data-name="Amendoim" data-price="1.30">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Amendoim</h3>
+              <p class="product-note">Cremosidade artesanal com sabor marcante de amendoim.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,30</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="surpresa-de-uva" data-name="Surpresa de Uva" data-price="1.50">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Surpresa de Uva</h3>
+              <p class="product-note">Uva fresca envolvida por brigadeiro branco cremoso.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,50</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="olho-de-sogra" data-name="Olho de Sogra" data-price="1.50">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional</span>
+              <h3 class="product-title">Olho de Sogra</h3>
+              <p class="product-note">Ameixa selecionada recheada com doce de coco artesanal.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,50</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="tradicionais" data-id="ninho-com-nutella" data-name="Ninho com Nutella" data-price="1.80">
+            <div class="product-card-top">
+              <span class="product-badge">Tradicional Especial</span>
+              <h3 class="product-title">Ninho com Nutella</h3>
+              <p class="product-note">Brigadeiro de leite Ninho finalizado com Nutella.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 1,80</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria 2: Doces Finos -->
+    <section class="catalog-section" id="finos" data-category="finos">
+      <div class="container">
+        <div class="category-banner category-banner-reverse">
+          <div class="category-banner-content">
+            <div class="category-pill">
+              <span class="category-heart" aria-hidden="true">&#9829;</span>
+              <h2 class="category-title">Doces Finos</h2>
+            </div>
+            <p class="category-subtitle">Sofisticação em cada detalhe</p>
+            <p class="category-intro">
+              Receitas refinadas com apresentação elegante para casamentos, bodas,
+              formaturas e eventos que pedem um toque especial.
+            </p>
+          </div>
+          <div class="category-banner-media">
+            <img
+              src="img/doces-finos.jpg"
+              alt="Doces finos com frutas, camafeu e bombons recheados"
+              class="category-image"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card" data-category="finos" data-id="camafeu" data-name="Camafeu" data-price="3.00">
+            <div class="product-card-top">
+              <span class="product-badge">Doce Fino</span>
+              <h3 class="product-title">Camafeu</h3>
+              <p class="product-note">Clássico refinado com massa de nozes e cobertura delicada.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 3,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="finos" data-id="bombons-recheados" data-name="Bombons Recheados" data-price="2.50">
+            <div class="product-card-top">
+              <span class="product-badge">Doce Fino</span>
+              <h3 class="product-title">Bombons Recheados</h3>
+              <p class="product-note">Variando o tipo de chocolate e recheio: ninho, brigadeiro, limão ou maracujá.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 2,50</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="finos" data-id="nutella-fino" data-name="Nutella (Doce Fino)" data-price="3.00">
+            <div class="product-card-top">
+              <span class="product-badge">Doce Fino</span>
+              <h3 class="product-title">Nutella</h3>
+              <p class="product-note">Doce fino cremoso com recheio e acabamento de Nutella.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 3,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="finos" data-id="doces-com-frutas" data-name="Doces com frutas" data-price="3.00">
+            <div class="product-card-top">
+              <span class="product-badge">Doce Fino</span>
+              <h3 class="product-title">Doces com frutas</h3>
+              <p class="product-note">Combinações frescas e equilibradas finalizadas com frutas selecionadas.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 3,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="finos" data-id="trufado-fino" data-name="Trufado (Geleia de morango com lâminas de amêndoas)" data-price="3.50">
+            <div class="product-card-top">
+              <span class="product-badge">Doce Fino</span>
+              <h3 class="product-title">Trufado</h3>
+              <p class="product-note">Geleia de morango com lâminas de amêndoas.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 3,50</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="category-footnote">
+          * Para outros modelos, os valores podem variar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Categoria 3: Doces Personalizados -->
+    <section class="catalog-section" id="personalizados" data-category="personalizados">
+      <div class="container">
+        <div class="category-banner">
+          <div class="category-banner-content">
+            <div class="category-pill">
+              <span class="category-heart" aria-hidden="true">&#9829;</span>
+              <h2 class="category-title">Doces Personalizados</h2>
+            </div>
+            <p class="category-subtitle">Do seu jeito, do seu momento!</p>
+            <p class="category-intro">
+              Modelagem artesanal e decoração temática exclusiva para deixar a mesa
+              principal da sua comemoração ainda mais encantadora.
+            </p>
+          </div>
+          <div class="category-banner-media">
+            <img
+              src="img/doces-personalizados.jpg"
+              alt="Doces personalizados como pirulito de chocolate, cupcake decorado e biscoito temático"
+              class="category-image"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card" data-category="personalizados" data-id="trufas" data-name="Trufas" data-price="2.00">
+            <div class="product-card-top">
+              <span class="product-badge">Personalizado</span>
+              <h3 class="product-title">Trufas</h3>
+              <p class="product-note">Valor pode variar dependendo do modelo.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 2,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="personalizados" data-id="pirulito-redondo" data-name="Pirulito Redondo" data-price="6.00">
+            <div class="product-card-top">
+              <span class="product-badge">Personalizado</span>
+              <h3 class="product-title">Pirulito Redondo</h3>
+              <p class="product-note">Chocolate decorado sob medida para a identidade da sua festa.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 6,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="personalizados" data-id="pirulito-quadrado" data-name="Pirulito Quadrado" data-price="9.00">
+            <div class="product-card-top">
+              <span class="product-badge">Personalizado</span>
+              <h3 class="product-title">Pirulito Quadrado</h3>
+              <p class="product-note">Formato especial com acabamento artístico e detalhes temáticos.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 9,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="personalizados" data-id="bolo-trufado" data-name="Bolo Trufado" data-price="4.50">
+            <div class="product-card-top">
+              <span class="product-badge">Personalizado</span>
+              <h3 class="product-title">Bolo Trufado</h3>
+              <p class="product-note">Mini bolo trufado coberto e decorado de acordo com o tema.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 4,50</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="personalizados" data-id="cone" data-name="Cone" data-price="10.00">
+            <div class="product-card-top">
+              <span class="product-badge">Personalizado</span>
+              <h3 class="product-title">Cone</h3>
+              <p class="product-note">Cone trufado recheado com decoração personalizada artesanal.</p>
+            </div>
+            <div class="product-card-bottom">
+              <div class="product-price-wrap">
+                <span class="product-price">R$ 10,00</span>
+                <span class="product-unit">/ unid.</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-quote">Adicionar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="category-footnote">
+          * Para outros modelos, os valores podem variar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Seção Como Encomendar -->
+    <section class="info-section" id="encomendas">
+      <div class="container">
+        <div class="info-header">
+          <p class="info-kicker">Atendimento Personalizado</p>
+          <h2 class="info-title">Como fazer sua encomenda</h2>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-step">01</span>
+            <h3 class="info-card-title">Escolha os sabores</h3>
+            <p class="info-card-text">
+              Navegue pelo catálogo e adicione seus doces favoritos ao orçamento para
+              simular as quantidades ideais para o seu evento.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-step">02</span>
+            <h3 class="info-card-title">Defina o tema e os detalhes</h3>
+            <p class="info-card-text">
+              Para doces personalizados e modelos especiais, alinhamos cores, laços,
+              recheios e acabamentos conforme a sua comemoração.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-step">03</span>
+            <h3 class="info-card-title">Envie pelo WhatsApp</h3>
+            <p class="info-card-text">
+              Com um clique você envia a lista pronta para o nosso WhatsApp e confirma
+              disponibilidade de data e entrega.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-script">Feito com muito amor!</p>
+        <p class="footer-subbrand">Confeitaria Laila Falcão — Doces Personalizados</p>
+      </div>
+
+      <div class="footer-contacts">
+        <a
+          href="https://wa.me/5587988529020"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-link"
+        >
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5z" />
+            <path d="M9.5 8.8c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.4.5c.6 1 1.4 1.8 2.4 2.4l.5-.4c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .2 0 .4-.4.6-.5.3-1.4.4-2.5 0-1.5-.5-3.4-2-4.7-3.9-1.1-1.6-1.3-2.9-.8-3.6z" />
+          </svg>
+          <span>(87) 98852 9020</span>
+        </a>
+
+        <a
+          href="https://www.instagram.com/lailafalcao.docefesta/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-link"
+        >
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@lailafalcao.docefesta</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; 2026 Confeitaria Laila Falcão. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de orçamento (mobile/desktop) -->
+  <button
+    type="button"
+    class="floating-quote-btn is-hidden"
+    id="floatingQuoteBtn"
+    aria-label="Ver resumo do orçamento"
+  >
+    <span class="floating-quote-text">Ver Orçamento</span>
+    <span class="floating-quote-badge" id="floatingQuoteCount">0</span>
+  </button>
+
+  <!-- Backdrop e Gaveta Lateral de Orçamento -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <aside
+    class="quote-drawer"
+    id="quoteDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quoteDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title" id="quoteDrawerTitle">Seu Orçamento</h2>
+        <p class="drawer-subtitle">Monte sua seleção e envie pelo WhatsApp</p>
+      </div>
+      <button type="button" class="drawer-close" id="closeQuoteBtn" aria-label="Fechar orçamento">
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body" id="quoteItemsContainer">
+      <div class="drawer-empty" id="quoteEmptyState">
+        <p class="drawer-empty-title">Sua seleção está vazia</p>
+        <p class="drawer-empty-text">
+          Clique em <strong>Adicionar</strong> nos doces do catálogo para montar sua estimativa.
+        </p>
+      </div>
+      <ul class="quote-list" id="quoteList"></ul>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="quote-customer-fields">
+        <label class="field-label" for="customerName">Seu nome (opcional)</label>
+        <input
+          type="text"
+          id="customerName"
+          class="field-input"
+          placeholder="Ex: Maria Clara"
+        />
+
+        <label class="field-label" for="eventNotes">Data do evento ou observações (opcional)</label>
+        <textarea
+          id="eventNotes"
+          class="field-textarea"
+          rows="2"
+          placeholder="Ex: Aniversário dia 20/12, tema jardim encantado..."
+        ></textarea>
+      </div>
+
+      <div class="quote-summary">
+        <div class="summary-row">
+          <span class="summary-label">Total de unidades</span>
+          <span class="summary-value" id="quoteTotalUnits">0 unid.</span>
+        </div>
+        <div class="summary-row summary-row-total">
+          <span class="summary-label">Estimativa total</span>
+          <span class="summary-total" id="quoteTotalPrice">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary btn-full" id="sendWhatsappBtn" disabled>
+          Enviar Orçamento no WhatsApp
+        </button>
+        <button type="button" class="btn btn-ghost btn-full" id="clearQuoteBtn" disabled>
+          Limpar seleção
+        </button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
